@@ -1,0 +1,10 @@
+zkratky 
+
+
+*	= prave alt + -
+[]	= prave alt + f a g
+#	= prave alt + X
+{}	= prave alt + B a N
+
+
+

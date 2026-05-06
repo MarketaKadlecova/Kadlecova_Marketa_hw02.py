@@ -1,0 +1,11 @@
+-<1.1>:<1>
+--<1.2>:<8>
+
+--<2.3>:<7 radku, vsechno vyrobce Abbas>
+<3.2>:<0 -mam prazdnou tabulku>
+<4.2 a .4.3.>:<zrejme, ze radek druhy je cely nulovy>
+<6>:<INNER JOIN nam vrati pouze prunik, kdyz se povede naparovat "left table a right table", LEFT JOIN - vrati vse zleva a take to, co se povedlo naparovat z prave, pokud se to nepovede naparovat, bude tam NULL>
+--<7>:<FULL JOIN a INNER JOIN - INNER JOIN vrati prunik, ktery se povede naparovat mezi left table a right table, napr. pro prvni radek se podiva do druhe tabulky a pokud vidi radky s c. 1, vypise je vsechny, na jine se nediva...pokud nic nenajde, 
+neda nic do vysledne tabulky...
+--FULL JOIN - vrati vsechny radky z obou tabulek, vse z leve i z prave tabulky>  napr. SELECT * FROM Product p FULL JOIN Manufacturer m
+--ON p.ManufacturerID = m.ManufacturerID
