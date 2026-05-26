@@ -16,16 +16,12 @@ with open("netflix_titles.tsv", "r", encoding="utf-8") as file:
           for netflix in reader:
                   movie = {
                           "title": netflix["PRIMARYTITLE"], 
-                          "director":
-                netflix["DIRECTOR"].split(",") if
-                netflix["DIRECTOR"] else [], 
-                            "cast":netflix["CAST"].split(",")
-                            if netflix["CAST"] else[],
-                                "genres":
-                netflix["GENRES"].split(",") if
-                netflix["GENRES"] else [],
-                                "year": int(netflix["STARTYEAR"])
-                                if netflix["STARTYEAR"] else None, 
+                          "directors":
+                netflix["DIRECTOR"].split(", ") if netflix["DIRECTOR"] else [], 
+                            "cast":netflix["CAST"].split(", ") if netflix["CAST"] else[],
+                                "genres": netflix["GENRES"].split(", ") if netflix["GENRES"] else [],
+                                "decade": (int(netflix["STARTYEAR"]) // 10 * 10 if netflix["STARTYEAR"] else None, 
+                                )                                    
                   }
                   movies.append(movie)
                   with open("hw02_output.json", "w", encoding="utf-8") as output:
@@ -37,13 +33,13 @@ startyear = int(netflix["STARTYEAR"]) if netflix["STARTYEAR"] else None
 movie = {
        "title":netflix["PRIMARYTITLE"], 
        "directors":
-       netflix["DIRECTOR"].split(",") if 
+       netflix["DIRECTOR"].split(", ") if 
        netflix["DIRECTOR"] else [], 
        "cast": netflix["CAST"].split(",") if
        netflix["CAST"] else [],
-       "genres":netflix["GENRES"].split(",") if
+       "genres":netflix["GENRES"].split(", ") if
        netflix["GENRES"] else [], 
-       "decade": (startyear // 10) * 10 if
-       startyear else None,
+       "decade": int(netflix["STARTYEAR"]) // 10 * 10 if netflix["STARTYEAR"] else None,
+
 }
                                                                                                                                                               
